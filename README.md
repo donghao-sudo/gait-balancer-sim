@@ -74,7 +74,8 @@ Scenarios are independent, so they can be started as separate processes to run i
 
 Two more scenarios exist only for the with/without-feedback comparison video and are not part of
 the pooled report: `progressive_open` and `progressive_closed`. From 5 s on, the left calf loses
-0.015 strength per second. Below about 0.3 the `kinesis` walker falls.
+0.015 strength per second. Without feedback the `kinesis` walker fell in all five runs, 60 to 67 s in,
+when calf strength had dropped to 0.04-0.15.
 
 ```bash
 $PY run_scenarios.py --walker kinesis --scenarios progressive_open progressive_closed
@@ -136,7 +137,7 @@ weak.set(0.5)                                  # 50 % strength
 patient = AdaptivePatient(weak, reaction_delay_s=0.35, gain=0.10)
 
 detector = StreamingGaitDetector(walker.body_weight_n)                              # logic, part 1
-balance = BalanceController(BalanceConfig(ref_si=-4.2, threshold=10.0, window=3))   # logic, part 2
+balance = BalanceController(BalanceConfig(ref_si=-4.9, threshold=10.0, window=3))   # logic, part 2
 
 for k in range(3000):                          # 30 s at 100 Hz
     now = k * walker.dt
@@ -151,7 +152,7 @@ for k in range(3000):                          # 30 s at 100 Hz
 ```
 
 Run it from the repository root with `third_party/Kinesis/.venv/bin/python`. With these settings
-the cues come at about 6.8, 11.4 and 15.8 s.
+the cues come at about 7.0, 11.9, 16.3, 22.9 and 27.4 s, after which the calf is back at full strength.
 
 ## Changing leg muscle strength
 
@@ -174,13 +175,14 @@ walker.set_capacity("left", 0.8)         # alternative: all 40 muscles of that l
   weakness is not compensated automatically.
 
 Effect of left calf strength on the `kinesis` walker (load-impulse symmetry index, tuning seeds 1 and 9,
-40 s each; healthy is about -6):
+40 s each):
 
 | Left calf strength | 1.0 | 0.9 | 0.8 | 0.7 | 0.6 | 0.5 | 0.4 | 0.3 |
 |---|---|---|---|---|---|---|---|---|
-| Symmetry index | -6 | -7 | -12 | -21 | -29 | -38 | -53 | falls within about 10 s |
+| Symmetry index | -5 | -8 | -14 | -19 | -29 | -37 | -52 | -64; fell after 25 s in one of the two runs |
 
-Scaling the whole left leg instead gives -10 at 0.9, -17 at 0.8, -22 at 0.7, -26 at 0.6, and a fall at 0.5.
+Scaling the whole left leg instead gives -11 at 0.9, -17 at 0.8, -19 at 0.7, -26 at 0.6 (one of the two
+runs fell after 33 s), and a fall within 10 s at 0.5.
 
 ## Design decision: no separately trained "impaired gait" policy
 
@@ -200,7 +202,8 @@ Reasons:
 - The response to a cue would be an assumption either way; with strength scaling it is one number.
 
 What this choice does not give: a policy that has learned to walk with a weak leg. The pretrained
-policy keeps commanding the muscles as if they were healthy, and below about 0.3 calf strength it falls.
+policy keeps commanding the muscles as if they were healthy, and at about 0.3 calf strength or less it
+sooner or later falls.
 
 ## The `kinesis` walker
 
@@ -216,6 +219,9 @@ policy keeps commanding the muscles as if they were healthy, and below about 0.3
 - Every run starts from the same standing pose; the seed adds a small joint-velocity kick and sets
   the sensor noise. The first 3 to 4 seconds are gait initiation.
 - Balance settings for this gait: 3-stride mean, threshold 10 points.
+- Runs are repeatable: the same seed gives the same data whatever was simulated before it in the same
+  process. `KinesisWalker.reset()` clears the muscle activations and walking goal that Kinesis' own
+  reset keeps, and the policy runs in evaluation mode so its observation normaliser stays fixed.
 
 ## The `deprl` walker
 

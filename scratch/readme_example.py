@@ -10,10 +10,10 @@ walker.reset(seed=0)
 sensor = FSRSensor(noise_n=8.0, seed=0)        # insole model: adds noise to the true forces
 weak = Impairment(walker, side="left")         # left calf muscles
 weak.set(0.5)                                  # 50 % strength
-patient = AdaptivePatient(weak)                # assumed response to a cue
+patient = AdaptivePatient(weak, reaction_delay_s=0.35, gain=0.10)
 
 detector = StreamingGaitDetector(walker.body_weight_n)                       # <- our logic, part 1
-balance = BalanceController(BalanceConfig(ref_si=-4.2, threshold=10.0, window=3))   # <- our logic, part 2
+balance = BalanceController(BalanceConfig(ref_si=-4.9, threshold=10.0, window=3))   # <- our logic, part 2
 
 for k in range(3000):                          # 30 s at 100 Hz
     now = k * walker.dt

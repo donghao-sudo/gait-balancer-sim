@@ -64,6 +64,9 @@ class KinesisWalker(MyoWalker):
         torch.set_default_dtype(torch.float32)
         self._torch, self._K = torch, K
         self.agent = AgentDirectional(cfg, torch.float32, torch.device("cpu"), training=True, checkpoint_epoch=-1)
+        # Evaluation mode: otherwise the policy's running observation normaliser keeps updating while
+        # it walks, so the policy itself would change slightly from one episode to the next.
+        self.agent.policy_net.eval()
         self.env = self.agent.env
         self.m, self.d = self.env.mj_model, self.env.mj_data
         self.m_nominal = copy.copy(self.m)  # what the controller believes the muscles can do
@@ -97,6 +100,10 @@ class KinesisWalker(MyoWalker):
         self._torch.manual_seed(seed)
         for s in SIDES:
             self.set_capacity(s, 1.0)
+        # Kinesis' own reset sets the pose but keeps the previous episode's muscle activations, solver
+        # state and walking goal; clear them so a run does not depend on what was simulated before it.
+        mujoco.mj_resetData(self.m, self.d)
+        self.env.reset_task()
         obs, _ = self.env.reset()
         self.env.stop, self.env.direction = False, 0
         # The task always starts from the same standing pose; a small seeded velocity kick makes
