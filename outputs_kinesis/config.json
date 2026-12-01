@@ -1,0 +1,21 @@
+{
+ "walker": "kinesis",
+ "balance": {
+  "metric": "impulse_bws",
+  "threshold": 10.0,
+  "window": 3
+ },
+ "patient": {
+  "reaction_delay_s": 0.35,
+  "gain": 0.1,
+  "ceiling": 1.0
+ },
+ "weak": 0.5,
+ "noise_n": 8.0,
+ "calib_seeds": [
+  1,
+  9,
+  10
+ ],
+ "sim_hz": 600
+}

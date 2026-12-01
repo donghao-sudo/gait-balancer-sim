@@ -1,0 +1,12 @@
+.venv/
+third_party/
+baselines_DEPRL/
+__pycache__/
+*.pyc
+*.gif
+*.webm
+logs/
+*.log
+scratch/*.png
+scratch/*.npy
+scratch/*.npz
