@@ -9,3 +9,4 @@ logs/
 scratch/*.png
 scratch/*.npy
 scratch/*.npz
+bench_out/
