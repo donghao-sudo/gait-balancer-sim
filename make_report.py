@@ -1,4 +1,4 @@
-"""Aggregate outputs/ into metrics.json, summary.md and comparison figures.
+"""Aggregate outputs_kinesis/ into metrics.json, summary.md and comparison figures.
 
   .venv/bin/python make_report.py
 """

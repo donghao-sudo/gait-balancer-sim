@@ -1,11 +1,9 @@
-"""Run the four scenarios on the 3D musculoskeletal walker and export data, ground truth and videos.
+"""Run the scenarios on the 3D musculoskeletal walker and export data, ground truth and videos.
 
-Natural gait (pretrained KINESIS motion-imitation policy; needs Kinesis' own Python environment):
-  cd third_party/Kinesis && MUJOCO_GL=egl .venv/bin/python ../../run_scenarios.py --walker kinesis
-Original forefoot gait (DEP-RL baseline):
-  MUJOCO_GL=egl .venv/bin/python run_scenarios.py --walker deprl
+Needs Kinesis' own Python environment (see setup.sh); run from the repository root:
+  third_party/Kinesis/.venv/bin/python run_scenarios.py
 
-Outputs: outputs_kinesis/ or outputs/ <scenario>/seed<k>/{fsr.csv, ground_truth.csv, ...}; video.mp4 for --video-seeds.
+Outputs: outputs_kinesis/<scenario>/seed<k>/{fsr.csv, ground_truth.csv, ...}; video.mp4 for --video-seeds.
 """
 
 from __future__ import annotations
@@ -25,28 +23,25 @@ from gaitsim.sim import CHANNELS, FSRSensor
 from gaitsim.truth import ground_truth
 
 ROOT = pathlib.Path(__file__).resolve().parent
-OUT = ROOT / "outputs"  # set per walker in main()
+OUT = ROOT / "outputs_kinesis"
 CALIB_SEEDS = (1, 9, 10)  # used for calibration and for tuning window/threshold; never for evaluation
 EVAL_SEEDS = (0, 4, 5, 6, 7)
 NOISE_N = 8.0  # FSR noise, 1 sigma (about 1 % of body weight)
 WEAK = 0.5  # left plantarflexor strength in the impaired scenarios
 PATIENT = dict(reaction_delay_s=0.35, gain=0.10, ceiling=1.0)
-# Per walker: output folder and the balance-controller settings tuned on CALIB_SEEDS for that gait.
+# Output folder and the balance-controller settings tuned on CALIB_SEEDS for this gait.
 WALKERS = {
-    "deprl": dict(out="outputs", balance=dict(metric="impulse_bws", threshold=12.0, window=5)),
     "kinesis": dict(out="outputs_kinesis", balance=dict(metric="impulse_bws", threshold=10.0, window=3)),
 }
-BALANCE = WALKERS["deprl"]["balance"]
+BALANCE = WALKERS["kinesis"]["balance"]
 
 
-def make_walker(kind: str):
-    if kind == "kinesis":
-        from gaitsim.kinesis_walker import KinesisWalker  # noqa: PLC0415
+def make_walker(kind: str = "kinesis"):
+    from gaitsim.kinesis_walker import KinesisWalker  # noqa: PLC0415
 
-        return KinesisWalker()
-    from gaitsim.sim import MyoWalker  # noqa: PLC0415
+    return KinesisWalker()
 
-    return MyoWalker()
+
 # schedule: (time, left plantarflexor strength); feedback: does the patient receive the cues?
 SCENARIOS = {
     "healthy": dict(T=60.0, schedule=[], feedback=True),

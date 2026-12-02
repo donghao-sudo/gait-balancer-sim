@@ -1,4 +1,0 @@
-time,stride,si_mean,deviation,overloaded_side,underloaded_side,action,last_to_time
-18.0,17,20.2178,-18.7573,right,left,SHIFT_WEIGHT_LEFT,17.91
-24.21,23,-12.8003,-51.7753,right,left,SHIFT_WEIGHT_LEFT,24.12
-50.23,49,26.8565,-12.1186,right,left,SHIFT_WEIGHT_LEFT,50.14

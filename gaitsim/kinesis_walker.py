@@ -1,11 +1,11 @@
 """Walker backend using the pretrained KINESIS policy (motion-imitation prior, EPFL, BSD-3).
 
-Same 80-muscle MyoLeg model as `MyoWalker`, but the policy was trained to imitate human motion
-capture, so the gait is a normal heel/flat-foot walk instead of the forefoot bounce of the DEP-RL
-baseline. We use the "directional" high-level policy, which needs no reference motion at run time:
-it is told a heading and walks. Must run in Kinesis' own Python environment:
+80-muscle MyoLeg model. The policy was trained to imitate human motion capture, so the gait is a
+normal heel/flat-foot walk. We use the "directional" high-level policy, which needs no reference
+motion at run time: it is told a heading and walks. Must run in Kinesis' own Python environment,
+from the repository root:
 
-  cd third_party/Kinesis && MUJOCO_GL=egl .venv/bin/python ../../run_scenarios.py --walker kinesis
+  third_party/Kinesis/.venv/bin/python run_scenarios.py
 
 Differences that matter for the rest of the pipeline:
   * control runs at 30 Hz (the policy's rate); physics runs at `sim_hz` (default 600 Hz instead of the
@@ -24,12 +24,12 @@ import sys
 import mujoco
 import numpy as np
 
-from .sim import CHANNELS, SIDES, MyoWalker
+from .sim import CHANNELS, SIDES, WalkerBase
 
 KINESIS = pathlib.Path(__file__).resolve().parents[1] / "third_party" / "Kinesis"
 
 
-class KinesisWalker(MyoWalker):
+class KinesisWalker(WalkerBase):
     side_azimuth = 90.0  # this policy walks along -x
 
     def __init__(self, heel_split_m: float = 0.09, sim_hz: int = 600, start_noise: float = 0.02, model: str = "legs"):

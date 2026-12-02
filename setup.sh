@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
-# One-time setup for the natural-gait ("kinesis") walker. Linux, CPU only, about 3 GB of downloads.
-#   ./setup.sh               # kinesis walker (what the results in outputs_kinesis/ use)
-#   ./setup.sh --with-deprl  # also the older forefoot-gait walker (separate Python 3.10 environment)
+# One-time setup for the walker. Linux, CPU only, about 3 GB of downloads.
+#   ./setup.sh
 set -euo pipefail
 cd "$(dirname "$0")"
 command -v uv >/dev/null || { echo "uv is required: https://docs.astral.sh/uv/getting-started/installation/"; exit 1; }
@@ -36,12 +35,6 @@ if [ "$(wc -c < "$CKPT")" -lt 1000000 ]; then
 fi
 mkdir -p "$K/data/trained_models/legs/target-reach"
 cp "$CKPT" "$K/data/trained_models/legs/target-reach/model.pth"
-
-# 4. Optional: the older DEP-RL walker
-if [ "${1:-}" = "--with-deprl" ]; then
-  uv venv --python 3.10 .venv
-  uv pip install --python .venv/bin/python "myosuite==2.5.0" deprl scipy pandas matplotlib imageio imageio-ffmpeg
-fi
 
 echo
 echo "Setup done. Check it with:  $K/.venv/bin/python smoke_test.py"
