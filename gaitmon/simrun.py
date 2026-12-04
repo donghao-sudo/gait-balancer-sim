@@ -102,7 +102,8 @@ def run_one(walker, spec: dict) -> dict:
                first_vib_s=vibs[0]["t"] if vibs else None, strides=len([r for r in trace if not r["warmup"]]),
                rho1=R.r1([z for _, z in lw.pelvis]), rho2=R.r2(trace) if trace else None,
                rho3=R.r3(vibs, side), rho4=r4["rho"], final_rolling_load_asymmetry=r4["final_rolling_asymmetry"],
-               compute_ms_max=bench["compute_ms_max"], wall_s=round(wall, 1))
+               compute_ms_max=bench["compute_ms_max"], wall_s=round(wall, 1),
+               healthy=spec.get("healthy", 0.0), params=spec.get("params"))
     (out / "run.json").write_text(json.dumps(res, indent=1, default=float))
     return res
 

@@ -1,0 +1,49 @@
+{
+ "traces": 237,
+ "strides": 15428,
+ "hardware_traces": 21,
+ "simulator_traces": 216,
+ "phi_compared": 43550,
+ "phi_max_abs_diff": 9.635416674314001e-06,
+ "properties": {
+  "P1": {
+   "held": 237,
+   "violated": 0
+  },
+  "P2": {
+   "held": 237,
+   "violated": 0
+  },
+  "P3": {
+   "held": 237,
+   "violated": 0
+  },
+  "P4": {
+   "held": 237,
+   "violated": 0
+  }
+ },
+ "too_short": 54,
+ "whatif_traces": 96,
+ "whatif_properties": {
+  "P1": {
+   "held": 96,
+   "violated": 0
+  },
+  "P2": {
+   "held": 96,
+   "violated": 0
+  },
+  "P3": {
+   "held": 96,
+   "violated": 0
+  },
+  "P4": {
+   "held": 96,
+   "violated": 0
+  }
+ },
+ "sim_runs": 419,
+ "R1_max_abs_diff": 4.97148183187246e-06,
+ "R4_max_abs_diff": 4.9648575831895414e-05
+}

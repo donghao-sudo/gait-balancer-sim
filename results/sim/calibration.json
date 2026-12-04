@@ -1,0 +1,143 @@
+{
+ "seeds": [
+  1,
+  9,
+  10
+ ],
+ "seconds": 90.0,
+ "monitor": {
+  "baseline": -8.82189170833333,
+  "c_left": 11.488360364583336,
+  "c_right": 11.488360364583336,
+  "window": 3,
+  "gap": 4,
+  "warmup": 2
+ },
+ "hardware_transfer": {
+  "baseline": -8.82189170833333,
+  "c_left": 17.68156311060424,
+  "c_right": 17.68156311060424,
+  "window": 3,
+  "gap": 4,
+  "warmup": 2
+ },
+ "thresholds": {
+  "c_left": 11.488360364583336,
+  "c_right": 11.488360364583336,
+  "tight_left": 6.20900170833333,
+  "tight_right": 9.19068829166667,
+  "n_windows": 234,
+  "margin": 0.25,
+  "symmetric": true
+ },
+ "healthy_load_asymmetry": -4.155131296921482,
+ "healthy_load_asymmetry_sd": 5.767413798268489,
+ "strides": [
+  80,
+  80,
+  80
+ ],
+ "heel_asymmetry_sd": 8.362867042587329,
+ "step_detection": {
+  "landing": {
+   "found": 489,
+   "missed": 4,
+   "extra": 3,
+   "error_ms_mean": -2.337464212679167,
+   "error_ms_sd": 2.207036736598045
+  },
+  "foot_lift": {
+   "found": 480,
+   "missed": 16,
+   "extra": 12,
+   "error_ms_mean": 7.308333333333392,
+   "error_ms_sd": 7.103303525277811
+  }
+ },
+ "runs": [
+  {
+   "id": "healthy_seed1",
+   "policy": "listen",
+   "strength": 1.0,
+   "seed": 1,
+   "gain": 0.1,
+   "delay": 0.35,
+   "side": "left",
+   "fell": false,
+   "walked_s": 90.0,
+   "distance_m": 140.5,
+   "bench_cues": 0,
+   "bench_wrong_cues": 0,
+   "final_strength": 1.0,
+   "load_symmetry_last_15s": -6.2,
+   "vib_total": 0,
+   "vib_weak_foot": 0,
+   "vib_strong_foot": 0,
+   "first_vib_s": null,
+   "strides": 80,
+   "rho1": 0.09666924615531147,
+   "rho2": Infinity,
+   "rho3": 1.0,
+   "rho4": 0.8877434327527602,
+   "final_rolling_load_asymmetry": -7.26746382340377,
+   "compute_ms_max": 0.025,
+   "wall_s": 52.9
+  },
+  {
+   "id": "healthy_seed9",
+   "policy": "listen",
+   "strength": 1.0,
+   "seed": 9,
+   "gain": 0.1,
+   "delay": 0.35,
+   "side": "left",
+   "fell": false,
+   "walked_s": 90.0,
+   "distance_m": 140.6,
+   "bench_cues": 0,
+   "bench_wrong_cues": 0,
+   "final_strength": 1.0,
+   "load_symmetry_last_15s": -2.8,
+   "vib_total": 0,
+   "vib_weak_foot": 0,
+   "vib_strong_foot": 0,
+   "first_vib_s": null,
+   "strides": 80,
+   "rho1": 0.09968070100433979,
+   "rho2": Infinity,
+   "rho3": 1.0,
+   "rho4": 2.1381307915837793,
+   "final_rolling_load_asymmetry": -4.178156556491734,
+   "compute_ms_max": 0.046,
+   "wall_s": 53.7
+  },
+  {
+   "id": "healthy_seed10",
+   "policy": "listen",
+   "strength": 1.0,
+   "seed": 10,
+   "gain": 0.1,
+   "delay": 0.35,
+   "side": "left",
+   "fell": false,
+   "walked_s": 90.0,
+   "distance_m": 140.6,
+   "bench_cues": 0,
+   "bench_wrong_cues": 0,
+   "final_strength": 1.0,
+   "load_symmetry_last_15s": -4.3,
+   "vib_total": 0,
+   "vib_weak_foot": 0,
+   "vib_strong_foot": 0,
+   "first_vib_s": null,
+   "strides": 80,
+   "rho1": 0.100952601595936,
+   "rho2": Infinity,
+   "rho3": 1.0,
+   "rho4": 2.7832769816342067,
+   "final_rolling_load_asymmetry": -6.36386679741805,
+   "compute_ms_max": 0.075,
+   "wall_s": 53.4
+  }
+ ]
+}

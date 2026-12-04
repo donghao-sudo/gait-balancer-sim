@@ -40,8 +40,8 @@ def check_stride_trace(d: Sequence[float], vib: Sequence[str], rho_l: Sequence, 
     """d, vib, rho_l, rho_r per non-warm-up stride, in order. rho_* are the monitor's values (None if the
     window was not full yet)."""
     n = len(d)
-    if n == 0:
-        return dict(strides=0)
+    if n < window:  # no complete window: no verdict and no vibration possible (and rtamt 0.2.5 cannot
+        return dict(strides=n, too_short=True)  # evaluate a one-sample trace)
     time = list(range(n))
     vl = [1.0 if v == "left" else 0.0 for v in vib]
     vr = [1.0 if v == "right" else 0.0 for v in vib]
@@ -74,4 +74,5 @@ def check_r1(pelvis_z: Sequence[float]) -> float:
 def check_r4(x_late: Sequence[float], healthy: float, band: float = 10.0) -> float:
     if not len(x_late):
         return float("nan")
-    return min(_eval(f"abs(x - {healthy!r}) <= {band!r}", dict(time=list(range(len(x_late))), x=x_late)))
+    x = list(x_late) * 2 if len(x_late) == 1 else list(x_late)  # pointwise formula: duplicating a lone sample is exact
+    return min(_eval(f"abs(x - {healthy!r}) <= {band!r}", dict(time=list(range(len(x))), x=x)))
