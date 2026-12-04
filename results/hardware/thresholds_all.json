@@ -1,0 +1,13 @@
+{
+ "c_left": 17.68156311060424,
+ "c_right": 17.68156311060424,
+ "tight_left": 14.145250488483393,
+ "tight_right": 1.650278139021418,
+ "n_windows": 62,
+ "margin": 0.25,
+ "symmetric": true,
+ "baseline": -2.979757090280987,
+ "window": 3,
+ "gap": 4,
+ "warmup": 2
+}
