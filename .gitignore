@@ -10,3 +10,7 @@ scratch/*.png
 scratch/*.npy
 scratch/*.npz
 bench_out/
+# STL monitor: raw simulator runs (large; summaries live in results/sim/*.csv|md) and the dataset archive
+results/sim/runs/
+gait_data_1-*.zip
+.pytest_cache/

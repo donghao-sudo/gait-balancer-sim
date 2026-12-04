@@ -1,0 +1,13 @@
+type,sensor,start_ms,end_ms,value
+irregular_step,LH/LF,316,316,0.85
+irregular_step,LH/LF,2174,2174,1.01
+irregular_step,RH/RF,3735,3735,1.13
+irregular_step,RH/RF,6586,6586,1.15
+heel_bounce,RH,5480,5540,
+preload,LF,0,10540,383.0
+preload,RF,0,10540,187.0
+drift,LF,0,10540,0.925
+drift,RF,0,10540,0.923
+dropout,LF,2900,2920,0.0
+dropout,RH,5520,5920,0.0
+spike,LH,1900,1900,2454.0
