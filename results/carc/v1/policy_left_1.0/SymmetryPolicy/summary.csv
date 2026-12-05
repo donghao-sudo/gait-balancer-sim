@@ -1,0 +1,6 @@
+strength,side,seed,fell,walked_s,distance_m,cues,wrong_cues,first_cue_s,final_strength,load_symmetry_last_15s,compute_ms_mean,compute_ms_max
+1.0,left,0,False,90.0,139.6,0,0,,1.0,-4.2,0.0096,0.096
+1.0,left,4,False,90.0,140.8,0,0,,1.0,-4.0,0.0097,0.083
+1.0,left,5,False,90.0,139.9,0,0,,1.0,-5.3,0.0097,0.078
+1.0,left,6,False,90.0,140.1,0,0,,1.0,-4.8,0.0098,0.078
+1.0,left,7,False,90.0,140.0,0,0,,1.0,-4.9,0.0092,0.105

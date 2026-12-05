@@ -1,0 +1,4 @@
+time,side,correct,strength_at_cue
+9.15,right,True,0.7
+16.73,right,True,0.8
+88.15,right,True,0.9
