@@ -4,7 +4,7 @@ Version 2 changes one thing about [version 1](STL_MONITOR.md): it uses **separat
 thresholds** for the vibration. Everything else is the same: the insole, the step detection, the
 signal (how long each heel stays down, left against right, compared with the wearer's normal walk),
 the 4-stride wait between vibrations, and every test. Plain-language overview of the whole project:
-[README_TEAM.md](README_TEAM.md).
+[README_SUMMARY.md](README_SUMMARY.md).
 
 **Outcome in one line:** version 2 fixes the problem it was built for (the walk now settles back near
 healthy in 13 of 20 weakened simulator runs instead of 1 of 20) at the cost of about one extra

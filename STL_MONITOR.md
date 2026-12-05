@@ -4,7 +4,7 @@
 > when to stop vibrating. Falsification found that this cannot satisfy both "never vibrate a healthy
 > walker" and "keep going until the walk is back to normal", so **version 2** separates the start and
 > stop thresholds (hysteresis): see [STL_MONITOR_V2.md](STL_MONITOR_V2.md). For a plain-language
-> overview of the whole project, see [README_TEAM.md](README_TEAM.md).
+> overview of the whole project, see [README_SUMMARY.md](README_SUMMARY.md).
 
 A live monitor for the 4-sensor pressure insole. It judges every stride and vibrates the
 **overloaded** foot ("move weight off this foot"). It is an STL runtime monitor whose thresholds are
