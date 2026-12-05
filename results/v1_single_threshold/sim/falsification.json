@@ -71,9 +71,15 @@
  "r2": {
   "runs": 20,
   "vibrating_runs": 3,
-  "rho2_min": -1.0649838944304904
+  "rho2_min": -1.0649838944304904,
+  "vibrations": 3
  },
  "r3_violations": 0,
  "r3_runs": 196,
+ "grid_violations": {
+  "rho1": 23,
+  "rho4": 76,
+  "cells": 80
+ },
  "runs": 241
 }

@@ -66,9 +66,10 @@ def listening_params(window: int = 3, warmup: int = 2) -> MonitorParams:
     return MonitorParams(baseline=0.0, c_left=float("inf"), c_right=float("inf"), window=window, warmup=warmup)
 
 
-def replay(rows, params: MonitorParams, det_params: Optional[HwParams] = None) -> dict:
-    """Run detector + monitor live over one recording. Returns steps, the per-stride trace and vibrations."""
-    det, mon = HwStepDetector(det_params), GaitMonitor(params)
+def replay(rows, params, det_params: Optional[HwParams] = None, monitor_cls=GaitMonitor) -> dict:
+    """Run detector + monitor live over one recording. Returns steps, the per-stride trace and vibrations.
+    `monitor_cls` is the monitor version (default: version 1, GaitMonitor; version 2: HysteresisMonitor)."""
+    det, mon = HwStepDetector(det_params), monitor_cls(params)
     steps, vibs = [], []
     for row in rows:
         for s in det.update(*row):
