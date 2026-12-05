@@ -63,8 +63,11 @@ def make_policy(kind: str, params: Optional[dict] = None):
         return NoPolicy()
     if kind == "listen":
         return sim_bridge.ListeningPolicy()
-    if kind == "stl":
+    if kind == "stl":     # version 1, single threshold
         return sim_bridge.STLPolicy(MonitorParams.from_dict(params) if params else None)
+    if kind == "hyst":    # version 2, hysteresis
+        from gaitmon.hysteresis import HysteresisParams  # noqa: PLC0415
+        return sim_bridge.HysteresisPolicy(HysteresisParams.from_dict(params) if params else None)
     raise ValueError(kind)
 
 

@@ -6,7 +6,9 @@ arrives. The developer's version can replace this file without other changes as 
 
     GaitMonitor.on_step(side, t_land, t_heel_lift, t_foot_lift)      (seconds)
 
-for every detected step and turns the returned foot into the bench's cue.
+for every detected step and turns the returned foot into the bench's cue. Both versions of the
+monitor have this interface: GaitMonitor (version 1, single threshold, STLPolicy) and
+HysteresisMonitor (version 2, separate start and stop thresholds, HysteresisPolicy).
 
 Cue translation: the monitor names the OVERLOADED foot (vibrate it: "move weight off this foot");
 the bench's cue names the leg that should take MORE load. So vibrating the right foot is the
@@ -31,30 +33,33 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:  # the bench loads this file by path after changing directory
     sys.path.insert(0, str(ROOT))
 
+from gaitmon.hysteresis import HysteresisMonitor, HysteresisParams  # noqa: E402
 from gaitmon.monitor import GaitMonitor, MonitorParams  # noqa: E402
 from gaitmon.steps import SimParams, SimStepDetector  # noqa: E402
 
 CALIBRATION = ROOT / "results" / "v1_single_threshold" / "sim" / "calibration.json"
+CALIBRATION_V2 = ROOT / "results" / "v2_hysteresis" / "sim" / "calibration.json"
 OTHER = {"left": "right", "right": "left"}
 
 
-def load_params(key: str = "monitor", path=CALIBRATION) -> MonitorParams:
-    return MonitorParams.from_dict(json.loads(pathlib.Path(path).read_text())[key])
+def load_params(key: str = "monitor", path=CALIBRATION, params_cls=MonitorParams):
+    return params_cls.from_dict(json.loads(pathlib.Path(path).read_text())[key])
 
 
 class STLPolicy:
-    """Bench policy: simulator insole frames -> steps -> STL monitor -> bench cue."""
+    """Bench policy (version 1): simulator insole frames -> steps -> STL monitor -> bench cue."""
 
-    calibration_key = "monitor"
+    calibration, calibration_key = CALIBRATION, "monitor"
+    monitor_cls, params_cls = GaitMonitor, MonitorParams
 
-    def __init__(self, params: Optional[MonitorParams] = None, det_params: Optional[SimParams] = None):
-        self.params = params if params is not None else load_params(self.calibration_key)
+    def __init__(self, params=None, det_params: Optional[SimParams] = None):
+        self.params = params if params is not None else load_params(self.calibration_key, self.calibration, self.params_cls)
         self.det_params = det_params
         self.reset({})
 
     def reset(self, info: dict):
         self.detector = SimStepDetector(self.det_params)
-        self.monitor = GaitMonitor(self.params)
+        self.monitor = self.monitor_cls(self.params)
         self.steps, self.vibrations = [], []
 
     def step(self, frame: dict):
@@ -72,6 +77,17 @@ class STLPolicyHardwareC(STLPolicy):
     """Same monitor with the threshold learned on the insole recordings (and the walker's own baseline)."""
 
     calibration_key = "hardware_transfer"
+
+
+class HysteresisPolicy(STLPolicy):
+    """Version 2: the hysteresis monitor (separate start and stop thresholds), with its own calibration
+    (results/v2_hysteresis/sim/calibration.json, written by experiments/v2_hysteresis/calibrate.py).
+
+        MUJOCO_GL=cgl $PY test_policy.py --policy gaitmon/sim_bridge.py:HysteresisPolicy
+    """
+
+    calibration, calibration_key = CALIBRATION_V2, "monitor"
+    monitor_cls, params_cls = HysteresisMonitor, HysteresisParams
 
 
 class ListeningPolicy(STLPolicy):
