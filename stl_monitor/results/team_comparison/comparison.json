@@ -1,0 +1,65 @@
+{
+ "healthy_reference": -4.305098185438942,
+ "policies": {
+  "none": {
+   "weak_runs": 20,
+   "falls": 9,
+   "settles": 0,
+   "first_cue_s": null,
+   "final_strength": 0.36,
+   "cues_per_run": 0.0,
+   "wrong_cues": 0,
+   "healthy_runs": 5,
+   "healthy_runs_with_cue": 0,
+   "right_runs": 5,
+   "right_falls": 0,
+   "right_settles": 0,
+   "right_wrong": 0
+  },
+  "stl_v1": {
+   "weak_runs": 20,
+   "falls": 3,
+   "settles": 1,
+   "first_cue_s": 7.0,
+   "final_strength": 0.77,
+   "cues_per_run": 4.1,
+   "wrong_cues": 0,
+   "healthy_runs": 25,
+   "healthy_runs_with_cue": 3,
+   "right_runs": 5,
+   "right_falls": 0,
+   "right_settles": 4,
+   "right_wrong": 0
+  },
+  "stl_v2": {
+   "weak_runs": 20,
+   "falls": 3,
+   "settles": 13,
+   "first_cue_s": 7.0,
+   "final_strength": 0.87,
+   "cues_per_run": 5.3,
+   "wrong_cues": 0,
+   "healthy_runs": 25,
+   "healthy_runs_with_cue": 2,
+   "right_runs": 5,
+   "right_falls": 0,
+   "right_settles": 5,
+   "right_wrong": 0
+  },
+  "symmetry": {
+   "weak_runs": 20,
+   "falls": 0,
+   "settles": 20,
+   "first_cue_s": 3.8,
+   "final_strength": 0.99,
+   "cues_per_run": 6.5,
+   "wrong_cues": 0,
+   "healthy_runs": 25,
+   "healthy_runs_with_cue": 0,
+   "right_runs": 5,
+   "right_falls": 0,
+   "right_settles": 4,
+   "right_wrong": 0
+  }
+ }
+}

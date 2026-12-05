@@ -70,6 +70,9 @@ def make_policy(kind: str, params: Optional[dict] = None):
     if kind == "hyst":    # version 2, hysteresis
         from gaitmon.hysteresis import HysteresisParams  # noqa: PLC0415
         return sim_bridge.HysteresisPolicy(HysteresisParams.from_dict(params) if params else None)
+    if kind == "symmetry":  # the teammate's load-symmetry policy, policies/symmetry.py (unchanged)
+        from gaitsim.policy import load_policy  # noqa: PLC0415
+        return load_policy(f"{REPO / 'policies' / 'symmetry.py'}:SymmetryPolicy")
     raise ValueError(kind)
 
 
@@ -108,7 +111,7 @@ def run_one(walker, spec: dict) -> dict:
                rho1=R.r1([z for _, z in lw.pelvis]), rho2=R.r2(trace) if trace else None,
                rho3=R.r3(vibs, side), rho4=r4["rho"], final_rolling_load_asymmetry=r4["final_rolling_asymmetry"],
                compute_ms_max=bench["compute_ms_max"], wall_s=round(wall, 1),
-               healthy=spec.get("healthy", 0.0), params=spec.get("params"))
+               healthy=spec.get("healthy", 0.0), params=spec.get("params"), first_cue_s=bench["first_cue_s"])
     (out / "run.json").write_text(json.dumps(res, indent=1, default=float))
     return res
 
