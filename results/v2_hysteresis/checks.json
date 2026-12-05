@@ -1,0 +1,40 @@
+{
+ "traces": 245,
+ "hardware_traces": 21,
+ "simulator_traces": 224,
+ "strides": 15723,
+ "too_short": 52,
+ "robustness_compared": 61422,
+ "robustness_max_abs_diff": 9.134375005714901e-06,
+ "episode_state_mismatches": 0,
+ "episodes": 297,
+ "properties": {
+  "P1": {
+   "held": 245,
+   "violated": 0
+  },
+  "P2": {
+   "held": 245,
+   "violated": 0
+  },
+  "P3": {
+   "held": 245,
+   "violated": 0
+  },
+  "P4": {
+   "held": 245,
+   "violated": 0
+  },
+  "P5": {
+   "held": 245,
+   "violated": 0
+  },
+  "P6": {
+   "held": 245,
+   "violated": 0
+  }
+ },
+ "sim_runs": 311,
+ "R1_max_abs_diff": 4.992789967905864e-06,
+ "R4_max_abs_diff": 4.88891878518416e-05
+}
