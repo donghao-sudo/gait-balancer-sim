@@ -12,6 +12,14 @@ works.
 "Walking model" below always means the pretrained neural network that makes the skeleton walk.
 "Policy" always means your detection / feedback logic.
 
+**STL gait monitor.** A feedback policy for this test bench now lives in
+[`stl_monitor/`](stl_monitor/): an STL runtime monitor for the insole that vibrates the overloaded
+foot, evaluated on the insole recordings (`stl_monitor/data/gait_data_1/`) and in closed loop on this
+test bench, with falsification. Start with [`stl_monitor/README.md`](stl_monitor/README.md), a
+plain-language summary; the technical write-ups for version 1 (single threshold) and version 2
+(hysteresis) are in [`stl_monitor/docs/`](stl_monitor/docs/). On macOS (Apple Silicon) use
+`stl_monitor/setup_macos.sh` instead of `./setup.sh` and run with `MUJOCO_GL=cgl`.
+
 ## Setup
 
 Linux, CPU only (no GPU needed), about 3 GB of downloads. Needs `git`, `git-lfs` and
@@ -24,7 +32,9 @@ git clone https://github.com/donghao-sudo/gait-balancer-sim.git && cd gait-balan
 third_party/Kinesis/.venv/bin/python smoke_test.py     # 10 s walk; prints OK
 ```
 
-Not tested on macOS or Windows. See `THIRD_PARTY.md` for what comes from where. All commands are run
+macOS (Apple Silicon): `brew install uv git-lfs && stl_monitor/setup_macos.sh`, then run everything with
+`MUJOCO_GL=cgl` (tested on an M4 Pro, macOS 15; a 90 s run takes about 50 s). Not tested on
+Windows. See `THIRD_PARTY.md` for what comes from where. All commands are run
 from the repository root with `third_party/Kinesis/.venv/bin/python` (written `$PY` below).
 
 ## Validation method

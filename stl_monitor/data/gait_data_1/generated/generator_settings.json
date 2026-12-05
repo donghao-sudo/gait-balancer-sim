@@ -1,0 +1,121 @@
+{
+  "seed": 7,
+  "realism": "medium",
+  "imperfections": {
+    "preload_prob": 0.6,
+    "preload_range": [
+      100,
+      600
+    ],
+    "heel_preload_prob": 0.12,
+    "heel_preload_range": [
+      800,
+      1800
+    ],
+    "heel_tail_range": [
+      400,
+      1500
+    ],
+    "heel_tail_tau_ms": [
+      150,
+      450
+    ],
+    "irregular_step_prob": 0.08,
+    "irregular_stance": [
+      0.8,
+      1.25
+    ],
+    "irregular_shift_ms": 80,
+    "bounce_prob": 0.1,
+    "dropouts_per_trial": 0.6,
+    "spikes_per_trial": 1.0,
+    "drift_max": 0.08,
+    "extra_noise_sd": 8,
+    "extra_jitter_ms": 12
+  },
+  "conditions": {
+    "normal": {
+      "stride_s": 1.31,
+      "stance_L": 0.6,
+      "stance_R": 0.61,
+      "phase_R": 0.48,
+      "amp_L": 1.0,
+      "amp_R": 1.0
+    },
+    "left_longer": {
+      "stride_s": 2.06,
+      "stance_L": 0.76,
+      "stance_R": 0.35,
+      "phase_R": 0.73,
+      "amp_L": 0.92,
+      "amp_R": 1.04
+    },
+    "right_longer": {
+      "stride_s": 2.04,
+      "stance_L": 0.34,
+      "stance_R": 0.79,
+      "phase_R": 0.28,
+      "amp_L": 0.77,
+      "amp_R": 1.22
+    },
+    "left_heavy": {
+      "stride_s": 1.47,
+      "stance_L": 0.58,
+      "stance_R": 0.59,
+      "phase_R": 0.53,
+      "amp_L": 0.8,
+      "amp_R": 1.11
+    },
+    "right_heavy": {
+      "stride_s": 1.39,
+      "stance_L": 0.57,
+      "stance_R": 0.62,
+      "phase_R": 0.49,
+      "amp_L": 0.79,
+      "amp_R": 1.08
+    },
+    "fast": {
+      "stride_s": 0.96,
+      "stance_L": 0.59,
+      "stance_R": 0.61,
+      "phase_R": 0.51,
+      "amp_L": 0.88,
+      "amp_R": 1.0
+    },
+    "slow": {
+      "stride_s": 2.45,
+      "stance_L": 0.58,
+      "stance_R": 0.6,
+      "phase_R": 0.51,
+      "amp_L": 1.0,
+      "amp_R": 1.21
+    }
+  },
+  "template_sources": {
+    "L": [
+      "session3/normal_1.csv",
+      "session3/normal_2.csv",
+      "session3/normal_3.csv"
+    ],
+    "R": [
+      "session3/normal_1.csv",
+      "session3/normal_2.csv",
+      "session3/normal_3.csv"
+    ]
+  },
+  "variability": {
+    "TRIAL_STRIDE_SD": 0.04,
+    "TRIAL_AMP_SD": 0.05,
+    "STEP_STRIDE_SD": 0.03,
+    "STEP_AMP_SD": 0.06,
+    "STEP_JITTER_MS": 25,
+    "SENSOR_NOISE_SD": 15
+  },
+  "calibration": {
+    "STANCE_CAL": 1.09,
+    "FORE_CAL": {
+      "L": 0.95,
+      "R": 0.84
+    }
+  }
+}

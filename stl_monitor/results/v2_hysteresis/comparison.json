@@ -1,0 +1,106 @@
+{
+ "hardware": {
+  "v1": {
+   "main": "13/15",
+   "balanced": "7/9",
+   "longer": "6/6",
+   "heavy": "0/6"
+  },
+  "v2": {
+   "main": "13/15",
+   "balanced": "7/9",
+   "longer": "6/6",
+   "heavy": "0/6"
+  },
+  "ml": {
+   "main": "11/15",
+   "balanced": "5/9",
+   "longer": "6/6",
+   "heavy": "4/6"
+  }
+ },
+ "bench": {
+  "none": {
+   "falls": "9/20",
+   "r4": "0/20",
+   "vib": 0.0,
+   "final_strength": 0.36,
+   "asym_mild": -51.0,
+   "weak_foot": 0,
+   "healthy_quiet": "5/5"
+  },
+  "v1": {
+   "falls": "3/20",
+   "r4": "1/20",
+   "vib": 4.1,
+   "final_strength": 0.77,
+   "asym_mild": -11.3,
+   "weak_foot": 0,
+   "healthy_quiet": "5/5"
+  },
+  "v2": {
+   "falls": "3/20",
+   "r4": "13/20",
+   "vib": 5.3,
+   "final_strength": 0.87,
+   "asym_mild": -6.3,
+   "weak_foot": 0,
+   "healthy_quiet": "5/5"
+  }
+ },
+ "falsification": {
+  "v1": {
+   "r2": "3/20 runs (3 vibrations)",
+   "r1_grid": "23/80",
+   "r4_grid": "76/80",
+   "r3": "0 in 196 runs",
+   "runs": 241,
+   "r4_mildest": {
+    "strength": 0.6333,
+    "gain": 0.0767,
+    "delay": 0.8917,
+    "rho": -4.545339577380524,
+    "id": "nm_rho4_1_e05"
+   },
+   "r1_mildest": {
+    "strength": 0.37,
+    "gain": 0.02,
+    "delay": 0.35,
+    "rho": -0.01607841676115218,
+    "id": "nm_rho1_1_e01"
+   }
+  },
+  "v2": {
+   "r2": "2/20 runs (2 vibrations)",
+   "r1_grid": "23/80",
+   "r4_grid": "61/80",
+   "r3": "1 in 195 runs",
+   "runs": 240,
+   "r4_mildest": {
+    "strength": 0.6333,
+    "gain": 0.032,
+    "delay": 0.8917,
+    "rho": -6.956137656842905,
+    "id": "nm_rho4_1_e05"
+   },
+   "r1_mildest": {
+    "strength": 0.3,
+    "gain": 0.02,
+    "delay": 1.5,
+    "rho": -0.004775287147720797,
+    "id": "grid_s0.30_g0.02_d1.50"
+   }
+  }
+ },
+ "checks": {
+  "v1": {
+   "traces": 237,
+   "held": 237
+  },
+  "v2": {
+   "traces": 245,
+   "held": 245,
+   "mismatches": 0
+  }
+ }
+}

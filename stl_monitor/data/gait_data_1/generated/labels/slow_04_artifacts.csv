@@ -1,0 +1,8 @@
+type,sensor,start_ms,end_ms,value
+heel_bounce,LH,17540,17600,
+heel_bounce,RH,18780,18840,
+preload,LF,0,24920,276.0
+preload,RH,0,24920,114.0
+preload,RF,0,24920,306.0
+drift,LF,0,24920,0.952
+drift,RF,0,24920,0.954

@@ -1,0 +1,118 @@
+{
+ "monitor": {
+  "baseline": -8.784128975000009,
+  "c_left": 11.535563781249989,
+  "c_right": 11.535563781249989,
+  "c_off": 3.4606691343749967,
+  "window": 3,
+  "off_window": 2,
+  "gap": 4,
+  "warmup": 2,
+  "max_cues": 10
+ },
+ "kappa": 0.3,
+ "c_on": 11.535563781249989,
+ "thresholds": {
+  "c_left": 11.535563781249989,
+  "c_right": 11.535563781249989,
+  "tight_left": 8.86303897500001,
+  "tight_right": 9.228451024999991,
+  "n_windows": 780,
+  "margin": 0.25,
+  "symmetric": true
+ },
+ "healthy_seeds": [
+  1,
+  2,
+  3,
+  8,
+  9,
+  10,
+  16,
+  17,
+  18,
+  19
+ ],
+ "healthy_load_asymmetry": -4.305098185438942,
+ "healthy_load_asymmetry_sd": 5.535399529873654,
+ "heel_asymmetry_sd": 9.521896207087048,
+ "strides": [
+  80,
+  80,
+  80,
+  80,
+  80,
+  80,
+  80,
+  80,
+  80,
+  80
+ ],
+ "tuning": [
+  {
+   "kappa": 0.0,
+   "c_off": 0.0,
+   "r4_held": 5,
+   "runs": 6,
+   "falls": 0,
+   "vibrations_per_run": 6.333333333333333,
+   "final_strength": 0.9666666666666667
+  },
+  {
+   "kappa": 0.1,
+   "c_off": 1.153556378124999,
+   "r4_held": 5,
+   "runs": 6,
+   "falls": 0,
+   "vibrations_per_run": 6.333333333333333,
+   "final_strength": 0.9666666666666667
+  },
+  {
+   "kappa": 0.2,
+   "c_off": 2.307112756249998,
+   "r4_held": 5,
+   "runs": 6,
+   "falls": 0,
+   "vibrations_per_run": 6.666666666666667,
+   "final_strength": 0.9666666666666667
+  },
+  {
+   "kappa": 0.3,
+   "c_off": 3.4606691343749967,
+   "r4_held": 6,
+   "runs": 6,
+   "falls": 0,
+   "vibrations_per_run": 6.0,
+   "final_strength": 0.9666666666666667
+  },
+  {
+   "kappa": 0.4,
+   "c_off": 4.614225512499996,
+   "r4_held": 5,
+   "runs": 6,
+   "falls": 0,
+   "vibrations_per_run": 5.5,
+   "final_strength": 0.9333333333333335
+  },
+  {
+   "kappa": 0.5,
+   "c_off": 5.7677818906249945,
+   "r4_held": 5,
+   "runs": 6,
+   "falls": 0,
+   "vibrations_per_run": 5.333333333333333,
+   "final_strength": 0.9333333333333335
+  }
+ ],
+ "tune_seeds": [
+  1,
+  9,
+  10
+ ],
+ "tune_strengths": [
+  0.5,
+  0.3
+ ],
+ "v1_c": 11.488360364583336,
+ "v1_baseline": -8.82189170833333
+}
