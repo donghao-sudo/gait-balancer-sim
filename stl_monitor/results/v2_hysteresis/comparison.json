@@ -11,6 +11,12 @@
    "balanced": "7/9",
    "longer": "6/6",
    "heavy": "0/6"
+  },
+  "ml": {
+   "main": "11/15",
+   "balanced": "5/9",
+   "longer": "6/6",
+   "heavy": "4/6"
   }
  },
  "bench": {
