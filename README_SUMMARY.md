@@ -5,8 +5,8 @@ linked at the end.*
 
 ## In one sentence
 
-I built the decision-making part of our insole: it notices when someone is putting too much weight on
-one foot and buzzes that foot so they ease off it.
+This work is the decision-making part of our insole: it notices when someone is putting too much weight
+on one foot and buzzes that foot so they ease off it.
 
 ## The problem
 
@@ -14,16 +14,16 @@ When one leg is weak or sore, people quietly lean on the other leg. Walking lops
 problems over time. Our insole has four pressure sensors (under the heel and the ball of each foot),
 and the goal is to catch the lopsided walking and nudge the person back to walking evenly.
 
-## What I built: a "policy"
+## What was built: a "policy"
 
 In this project, a **policy** is the plug-in piece of logic that makes the decisions. Every 10
 milliseconds it reads the insole and answers one of three things: **no buzz**, **buzz the left foot**,
 or **buzz the right foot**. The original developer's test bench was made to plug a policy in and test
-it; mine plugs straight in.
+it; this policy plugs straight in.
 
 What kind of policy it is:
 
-- **Rule-based, not AI.** I wrote the rules myself. Only a few threshold numbers were learned, from
+- **Rule-based, not AI.** The rules were written by hand. Only a few threshold numbers were learned, from
   normal walking. There's no neural network.
 - **Feedback.** Its buzz changes how the person walks, which changes what the sensors read next.
 - **It has memory.** It remembers the last few steps, how long since the last buzz, and so on.
@@ -39,16 +39,16 @@ What kind of policy it is:
 4. **Buzz only if it's clearly lopsided three step-pairs in a row** (one odd step is ignored), then wait
    about 5 seconds before buzzing again.
 
-**Why timing and not pressure?** I expected to use the pressure readings, but our recordings showed they
-mostly reflect how the insole sits in the shoe, not how much weight is on the foot. Timing turned out to
+**Why timing and not pressure?** The pressure readings were expected to be the signal, but our recordings
+showed they mostly reflect how the insole sits in the shoe, not how much weight is on the foot. Timing turned out to
 be the reliable signal.
 
-## How I tested it
+## How it was tested
 
 1. **Our real recordings:** 21 walks (normal, fast, slow, staying longer on one foot, carrying a weight
    on one side), played back as if they were happening live.
-2. **A walking robot in a simulator:** a simulated skeleton that walks on its own. I made one of its
-   calf muscles weak so it limps and sometimes falls, and let the buzz help it recover. The simulator
+2. **A walking robot in a simulator:** a simulated skeleton that walks on its own. One of its calf
+   muscles was made weak so it limps and sometimes falls, and the buzz is allowed to help it recover. The simulator
    assumes the "person" responds to a buzz.
 3. **Trying to break it on purpose:** hundreds of simulated walks with different amounts of weakness
    and slower or weaker reactions to the buzz, hunting for the situations where it fails. In our
@@ -91,7 +91,7 @@ stops**.
 | buzzed the weak foot by mistake | never | once in 195 tests |
 
 **Which one is "the" policy?** Version 2 is the final one. Version 1 is the baseline that shows *why*
-version 2 was needed: I built it, tried to break it, found exactly where and why it fell short, and
+version 2 was needed: it was built, pushed until it broke, the exact cause was found, and version 2
 fixed that.
 
 ## What still isn't solved
@@ -112,12 +112,12 @@ fixed that.
 
 ## The 30-second version
 
-> "I built the feedback policy for our insole: it detects when someone puts too much weight on one foot
-> and buzzes that foot. I tested it on our real recordings and on a simulated walking robot with a weak
-> leg, and deliberately tried to break it. Version 1 stopped helping too early because one setting
-> controlled both starting and stopping, so I built version 2 with separate start and stop levels, like
-> a thermostat. That fixed it: 13 of 20 simulated walks recovered to near normal, against 1 of 20 before.
-> Rare false alarms are the next thing to fix."
+> "This project built the feedback policy for our insole: it detects when someone puts too much weight
+> on one foot and buzzes that foot. It was tested on our real recordings and on a simulated walking
+> robot with a weak leg, and deliberately pushed until it broke. Version 1 stopped helping too early
+> because one setting controlled both starting and stopping, so version 2 uses separate start and stop
+> levels, like a thermostat. That fixed it: 13 of 20 simulated walks recovered to near normal, against
+> 1 of 20 before. Rare false alarms are the next thing to fix."
 
 ## Where things are
 
