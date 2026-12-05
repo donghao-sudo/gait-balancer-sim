@@ -12,10 +12,12 @@ works.
 "Walking model" below always means the pretrained neural network that makes the skeleton walk.
 "Policy" always means your detection / feedback logic.
 
-**STL gait monitor.** One policy now lives in this repository: an STL runtime monitor for the
-insole that vibrates the overloaded foot, evaluated on the insole recordings in `gait_data_1/` and
-in closed loop on this test bench, with falsification. See [STL_MONITOR.md](STL_MONITOR.md). On
-macOS (Apple Silicon) use `./setup_macos.sh` instead of `./setup.sh` and run with `MUJOCO_GL=cgl`.
+**STL gait monitor.** A feedback policy now lives in this repository: an STL runtime monitor for
+the insole that vibrates the overloaded foot, evaluated on the insole recordings in `gait_data_1/`
+and in closed loop on this test bench, with falsification. Plain-language overview:
+[README_TEAM.md](README_TEAM.md). Version 1 (single threshold): [STL_MONITOR.md](STL_MONITOR.md).
+Version 2 (hysteresis, separate start and stop thresholds): [STL_MONITOR_V2.md](STL_MONITOR_V2.md).
+On macOS (Apple Silicon) use `./setup_macos.sh` instead of `./setup.sh` and run with `MUJOCO_GL=cgl`.
 
 ## Setup
 

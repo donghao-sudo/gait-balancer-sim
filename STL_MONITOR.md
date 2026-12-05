@@ -1,4 +1,10 @@
-# STL gait-imbalance monitor
+# STL gait-imbalance monitor, version 1 (single threshold)
+
+> **There are two versions.** This page is **version 1**: one threshold decides both when to start and
+> when to stop vibrating. Falsification found that this cannot satisfy both "never vibrate a healthy
+> walker" and "keep going until the walk is back to normal", so **version 2** separates the start and
+> stop thresholds (hysteresis): see [STL_MONITOR_V2.md](STL_MONITOR_V2.md). For a plain-language
+> overview of the whole project, see [README_TEAM.md](README_TEAM.md).
 
 A live monitor for the 4-sensor pressure insole. It judges every stride and vibrates the
 **overloaded** foot ("move weight off this foot"). It is an STL runtime monitor whose thresholds are
@@ -184,7 +190,9 @@ could go ahead. Replace them freely; keep this contract:
 | `gaitmon/requirements.py` | R1-R4 with robustness |
 | `gaitmon/sim_bridge.py` | bench policy (stand-in for the developer's connection) |
 | `gaitmon/simrun.py` | closed-loop runs through `test_policy.run`, parallel workers, Nelder-Mead chains |
-| `gaitmon/checks.py` | rtamt re-check of formulas, P1-P4, R1 and R4 |
+| `gaitmon/checks.py` | rtamt re-check of formulas, P1-P4, R1 and R4 (and version 2's P1-P6) |
+| `gaitmon/falsification.py` | the falsification campaign, shared with version 2 |
+| `gaitmon/hysteresis.py`, `experiments/v2_hysteresis/`, `results/v2_hysteresis/` | version 2, see [STL_MONITOR_V2.md](STL_MONITOR_V2.md) |
 | `experiments/v1_single_threshold/` | the scripts above (hardware evaluation, calibration, bench, falsification, what-ifs, video, figures, checks) |
 | `tests/test_gaitmon.py` | unit tests |
 | `setup_macos.sh`, `setup_checks.sh` | macOS walker setup; rtamt environment |
