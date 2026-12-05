@@ -1,10 +1,10 @@
 """Demo video: the same weak-calf walker without and with the STL monitor, side by side.
 
-    third_party/Kinesis/.venv/bin/python experiments/make_video.py [--strength 0.25] [--seed 4]
+    third_party/Kinesis/.venv/bin/python experiments/v1_single_threshold/make_video.py [--strength 0.25] [--seed 4]
 
 Both runs go through the test bench's own loop (test_policy.run). Frames are captured every 40 ms by
 the walker wrapper and captioned with what the insole device would do: "VIBRATE RIGHT FOOT" (the
-overloaded foot), its strength level, and the calf strength. Writes results/demo_s<strength>_seed<seed>.mp4.
+overloaded foot), its strength level, and the calf strength. Writes results/v1_single_threshold/demo_s<strength>_seed<seed>.mp4.
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ import json
 import pathlib
 import sys
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
+ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 import numpy as np  # noqa: E402
@@ -25,7 +25,7 @@ from gaitmon import simrun  # noqa: E402
 def run(walker, policy_kind, params, strength, seed):
     import test_policy as tp  # noqa: PLC0415
     tp.RESPONSE = dict(reaction_delay_s=0.35, gain=0.10, ceiling=1.0)
-    out = ROOT / "results" / "sim" / "runs" / "video" / f"{policy_kind}_s{strength:.2f}_seed{seed}"
+    out = ROOT / "results" / "v1_single_threshold" / "sim" / "runs" / "video" / f"{policy_kind}_s{strength:.2f}_seed{seed}"
     pol = simrun.make_policy(policy_kind, params)
     lw = simrun.LoggingWalker(walker, render_every=4)
     res = tp.run(lw, pol, strength, "left", seed, 90.0, out, False)
@@ -55,12 +55,12 @@ def main():
     torch.set_num_threads(4)
     from gaitsim.kinesis_walker import KinesisWalker  # noqa: PLC0415
     walker = KinesisWalker()
-    cal = json.loads((ROOT / "results" / "sim" / "calibration.json").read_text())
+    cal = json.loads((ROOT / "results" / "v1_single_threshold" / "sim" / "calibration.json").read_text())
     runs = {"none": run(walker, "none", None, a.strength, a.seed), "stl": run(walker, "stl", cal["monitor"], a.strength, a.seed)}
     walker.close()
     n = max(len(r["images"]) for r in runs.values())
     import imageio.v2 as iio  # noqa: PLC0415
-    path = ROOT / "results" / f"demo_s{a.strength:.2f}_seed{a.seed}.mp4"
+    path = ROOT / "results" / "v1_single_threshold" / f"demo_s{a.strength:.2f}_seed{a.seed}.mp4"
     with iio.get_writer(path, fps=25, macro_block_size=4, quality=6) as wr:
         for i in range(n):
             panels = []

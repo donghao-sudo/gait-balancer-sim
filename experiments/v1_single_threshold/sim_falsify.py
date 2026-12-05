@@ -1,6 +1,6 @@
 """Falsification of the closed loop (walker + insole + STL monitor + assumed wearer response).
 
-    third_party/Kinesis/.venv/bin/python experiments/sim_falsify.py [--workers 10]
+    third_party/Kinesis/.venv/bin/python experiments/v1_single_threshold/sim_falsify.py [--workers 10]
 
 Searches for the inputs that bring the system closest to breaking its requirements
 (gaitmon/requirements.py), over
@@ -17,8 +17,8 @@ The right calf is not searched: the walker falls within seconds at 0.4 whatever 
       strength, then strongest and fastest response) on 5 other seeds (11-15), with and without feedback.
 
 R3 (never vibrates the weak foot) and the monitor's own properties are checked on every run.
-Writes results/sim/falsification.json, falsification_grid.csv, falsification_chains.csv and
-falsification.md; raw runs in results/sim/runs/falsify/ (not in git).
+Writes results/v1_single_threshold/sim/falsification.json, falsification_grid.csv, falsification_chains.csv and
+falsification.md; raw runs in results/v1_single_threshold/sim/runs/falsify/ (not in git).
 """
 
 from __future__ import annotations
@@ -28,7 +28,7 @@ import json
 import pathlib
 import sys
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
+ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 import numpy as np  # noqa: E402
@@ -36,7 +36,7 @@ import pandas as pd  # noqa: E402
 
 from gaitmon.simrun import run_chains, run_many  # noqa: E402
 
-OUT = ROOT / "results" / "sim"
+OUT = ROOT / "results" / "v1_single_threshold" / "sim"
 RUNS = OUT / "runs" / "falsify"
 BOUNDS = [(0.2, 1.0), (0.02, 0.10), (0.35, 1.5)]
 G_STRENGTH = (0.2, 0.25, 0.3, 0.4, 0.5)

@@ -1,9 +1,9 @@
 """Hardware evaluation: step detection on the generated trials, then the STL monitor on the real
 recordings, replayed sample by sample, with the 3-fold split by trial number.
 
-    third_party/Kinesis/.venv/bin/python experiments/hw_eval.py
+    third_party/Kinesis/.venv/bin/python experiments/v1_single_threshold/hw_eval.py
 
-Writes results/hardware/: step_detection.json, folds.json, trials.csv, strides.csv,
+Writes results/v1_single_threshold/hardware/: step_detection.json, folds.json, trials.csv, strides.csv,
 thresholds_all.json (fit on all real trials; used for the simulator transfer check) and summary.md.
 
 Split (decided up front): for fold k, the baseline and thresholds are fitted on trials != k of the
@@ -21,7 +21,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
+ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from gaitmon.hardware import (BALANCED, CATEGORY, CONDITIONS, EXPECTED, detect_steps,  # noqa: E402
@@ -29,7 +29,7 @@ from gaitmon.hardware import (BALANCED, CATEGORY, CONDITIONS, EXPECTED, detect_s
 from gaitmon.learn import fit_baseline, fit_thresholds, valid_values  # noqa: E402
 from gaitmon.monitor import MonitorParams  # noqa: E402
 
-OUT = ROOT / "results" / "hardware"
+OUT = ROOT / "results" / "v1_single_threshold" / "hardware"
 HS_LABEL_OFFSET_MS = 59.0  # README: labels mark where the heel starts rising; a 3000 threshold fires ~59 ms later
 MATCH_TOL_S = 0.15         # same tolerance as the dataset README's baseline
 GAP, WINDOW, MARGIN = 4, 3, 0.25

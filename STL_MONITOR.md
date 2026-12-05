@@ -6,10 +6,10 @@ learned from balanced walking, with the cue logic as a small state machine whose
 checked. It is tested two ways: by replaying the insole recordings in `gait_data_1/` live, and in
 closed loop on the MuJoCo walker of this repository, including falsification.
 
-Results: [hardware](results/hardware/summary.md) · [simulator calibration](results/sim/calibration.md) ·
-[closed-loop bench](results/sim/bench.md) · [falsification](results/sim/falsification.md) ·
-[rtamt cross-checks](results/checks.md) · [what-ifs](results/sim/tradeoffs.md) · figures in
-[`results/figures/`](results/figures) · demo video `results/demo_s0.25_seed4.mp4` (calf strength 0.25:
+Results: [hardware](results/v1_single_threshold/hardware/summary.md) · [simulator calibration](results/v1_single_threshold/sim/calibration.md) ·
+[closed-loop bench](results/v1_single_threshold/sim/bench.md) · [falsification](results/v1_single_threshold/sim/falsification.md) ·
+[rtamt cross-checks](results/v1_single_threshold/checks.md) · [what-ifs](results/v1_single_threshold/sim/tradeoffs.md) · figures in
+[`results/v1_single_threshold/figures/`](results/v1_single_threshold/figures) · demo video `results/v1_single_threshold/demo_s0.25_seed4.mp4` (calf strength 0.25:
 without feedback the walker falls at 12 s; with the monitor, six vibrations of the right foot bring
 the calf back to 0.85 and it walks the full 90 s).
 
@@ -140,21 +140,21 @@ config needs. On macOS MuJoCo needs `MUJOCO_GL=cgl` (the scripts below set it).
 ```bash
 PY=third_party/Kinesis/.venv/bin/python
 $PY -m pytest tests -q                      # unit tests (no simulator)
-$PY experiments/hw_eval.py                  # insole: step detection + 3-fold replay + logistic regression (~10 s)
-$PY experiments/sim_calibrate.py            # walker baseline/threshold from healthy seeds 1, 9, 10 (~1 min)
-$PY experiments/sim_bench.py                # 75 closed-loop runs on the bench's 5 levels x 5 seeds (~10 min, 10 cores)
-$PY experiments/sim_falsify.py              # R2 runs, 80-run grid, Nelder-Mead, confirmation (~45 min)
-$PY experiments/sim_tradeoffs.py            # what-ifs: wait vs falls, threshold vs R2/R4 (100 runs, ~10 min)
-$PY experiments/make_video.py               # side-by-side demo at calf strength 0.25
-$PY experiments/make_figures.py             # results/figures/*.png
-third_party/rtamt-venv/bin/python experiments/run_checks.py   # rtamt re-check of every trace
+$PY experiments/v1_single_threshold/hw_eval.py            # insole: step detection + 3-fold replay + logistic regression (~10 s)
+$PY experiments/v1_single_threshold/sim_calibrate.py      # walker baseline/threshold from healthy seeds 1, 9, 10 (~1 min)
+$PY experiments/v1_single_threshold/sim_bench.py          # 75 closed-loop runs on the bench's 5 levels x 5 seeds (~10 min, 10 cores)
+$PY experiments/v1_single_threshold/sim_falsify.py        # R2 runs, 80-run grid, Nelder-Mead, confirmation (~45 min)
+$PY experiments/v1_single_threshold/sim_tradeoffs.py      # what-ifs: wait vs falls, threshold vs R2/R4 (100 runs, ~10 min)
+$PY experiments/v1_single_threshold/make_video.py         # side-by-side demo at calf strength 0.25
+$PY experiments/v1_single_threshold/make_figures.py       # results/v1_single_threshold/figures/*.png
+third_party/rtamt-venv/bin/python experiments/v1_single_threshold/run_checks.py   # rtamt re-check of every trace
 ```
 
 The monitor also plugs into the bench directly:
 `MUJOCO_GL=cgl $PY test_policy.py --policy gaitmon/sim_bridge.py:STLPolicy`.
 
-Raw simulator runs are written to `results/sim/runs/` (ignored by git); everything summarised in
-`results/` is regenerated from them.
+Raw simulator runs are written to `results/v1_single_threshold/sim/runs/` (ignored by git); everything summarised in
+`results/v1_single_threshold/` is regenerated from them.
 
 ## For the simulator connection (original developer)
 
@@ -167,7 +167,7 @@ could go ahead. Replace them freely; keep this contract:
   vibrate (the overloaded foot).
 - The bench cue is the **other** leg: vibrate right = cue `"left"` (the weak left leg should take
   more load).
-- Parameters: `results/sim/calibration.json`, key `monitor` (walker's own calibration) or
+- Parameters: `results/v1_single_threshold/sim/calibration.json`, key `monitor` (walker's own calibration) or
   `hardware_transfer` (insole threshold).
 - Wanted in the bench itself: pelvis height in `timeline.csv` (R1 needs it as a number; for now
   `gaitmon/simrun.py` logs it with a thin wrapper around the walker) and per-run response gain and
@@ -185,10 +185,10 @@ could go ahead. Replace them freely; keep this contract:
 | `gaitmon/sim_bridge.py` | bench policy (stand-in for the developer's connection) |
 | `gaitmon/simrun.py` | closed-loop runs through `test_policy.run`, parallel workers, Nelder-Mead chains |
 | `gaitmon/checks.py` | rtamt re-check of formulas, P1-P4, R1 and R4 |
-| `experiments/` | the scripts above (hardware evaluation, calibration, bench, falsification, what-ifs, video, figures, checks) |
+| `experiments/v1_single_threshold/` | the scripts above (hardware evaluation, calibration, bench, falsification, what-ifs, video, figures, checks) |
 | `tests/test_gaitmon.py` | unit tests |
 | `setup_macos.sh`, `setup_checks.sh` | macOS walker setup; rtamt environment |
-| `results/` | summaries, figures, demo video |
+| `results/v1_single_threshold/` | summaries, figures, demo video |
 
 ## Limits
 

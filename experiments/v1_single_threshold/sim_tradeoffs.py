@@ -1,7 +1,7 @@
 """What-ifs behind the falsification results: two design parameters that trade one requirement for
 another. The system itself keeps a 4-stride wait and the learned threshold; these runs only explain it.
 
-    third_party/Kinesis/.venv/bin/python experiments/sim_tradeoffs.py [--workers 10]
+    third_party/Kinesis/.venv/bin/python experiments/v1_single_threshold/sim_tradeoffs.py [--workers 10]
 
 1. Wait between vibrations (P1, no chattering) against not falling (R1): calf strength 0.25 and 0.3,
    wait 1, 2, 3, 4 strides. Each correct vibration restores only 0.10 strength, so a long wait can
@@ -11,8 +11,8 @@ another. The system itself keeps a 4-stride wait and the learned threshold; thes
    0.3 (R4). A wider c stops vibrating earlier and leaves residual asymmetry; a narrower c keeps going
    but comes closer to vibrating a healthy walker.
 
-Test seeds 0, 4-7, bench response (gain 0.10, delay 0.35 s). Writes results/sim/tradeoffs.csv and
-results/sim/tradeoffs.md; raw runs in results/sim/runs/tradeoffs/ (not in git).
+Test seeds 0, 4-7, bench response (gain 0.10, delay 0.35 s). Writes results/v1_single_threshold/sim/tradeoffs.csv and
+results/v1_single_threshold/sim/tradeoffs.md; raw runs in results/v1_single_threshold/sim/runs/tradeoffs/ (not in git).
 """
 
 from __future__ import annotations
@@ -22,14 +22,14 @@ import json
 import pathlib
 import sys
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
+ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 import pandas as pd  # noqa: E402
 
 from gaitmon.simrun import run_many  # noqa: E402
 
-OUT = ROOT / "results" / "sim"
+OUT = ROOT / "results" / "v1_single_threshold" / "sim"
 RUNS = OUT / "runs" / "tradeoffs"
 SEEDS = (0, 4, 5, 6, 7)
 GAPS = (1, 2, 3, 4)

@@ -1,6 +1,6 @@
 """Calibrate the monitor for the simulated walker (a different "wearer" from the insole participant).
 
-    third_party/Kinesis/.venv/bin/python experiments/sim_calibrate.py
+    third_party/Kinesis/.venv/bin/python experiments/v1_single_threshold/sim_calibrate.py
 
 Healthy walks (calf strength 1.0) on the calibration seeds 1, 9 and 10 (never the test seeds 0, 4-7),
 90 s each, with a monitor that listens but never cues. From them:
@@ -8,7 +8,7 @@ Healthy walks (calf strength 1.0) on the calibration seeds 1, 9 and 10 (never th
     window of balanced walking triggers, one threshold for both feet, +25 %);
   * h, the healthy walker's ground-truth load asymmetry, the centre of requirement R4's band;
   * how well the simulator step detector finds the ground-truth landings and foot lifts.
-Writes results/sim/calibration.json and results/sim/calibration.md.
+Writes results/v1_single_threshold/sim/calibration.json and results/v1_single_threshold/sim/calibration.md.
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ import json
 import pathlib
 import sys
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
+ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 import numpy as np  # noqa: E402
@@ -28,7 +28,7 @@ from gaitmon.learn import fit_baseline, fit_thresholds  # noqa: E402
 from gaitmon.monitor import MonitorParams  # noqa: E402
 from gaitmon.simrun import run_many  # noqa: E402
 
-OUT = ROOT / "results" / "sim"
+OUT = ROOT / "results" / "v1_single_threshold" / "sim"
 RUNS = OUT / "runs" / "calibration"
 SEEDS = (1, 9, 10)
 SECONDS = 90.0
@@ -73,7 +73,7 @@ def main():
     base = fit_baseline(series)
     th = fit_thresholds(series, base, 3, 0.25, symmetric=True)
     monitor = MonitorParams(baseline=base, c_left=th["c_left"], c_right=th["c_right"])
-    hw = json.loads((ROOT / "results" / "hardware" / "thresholds_all.json").read_text())
+    hw = json.loads((ROOT / "results" / "v1_single_threshold" / "hardware" / "thresholds_all.json").read_text())
     transfer = MonitorParams(baseline=base, c_left=hw["c_left"], c_right=hw["c_right"])
     h = float(np.mean(asym))
     cal = dict(seeds=list(SEEDS), seconds=SECONDS, monitor=monitor.to_dict(), hardware_transfer=transfer.to_dict(),

@@ -1,11 +1,11 @@
 """Figures for the report, from the result files (run after hw_eval, sim_bench and sim_falsify).
 
-    third_party/Kinesis/.venv/bin/python experiments/make_figures.py
+    third_party/Kinesis/.venv/bin/python experiments/v1_single_threshold/make_figures.py
 
 Colour by job: left foot = blue, right foot = orange (fixed, every figure, with different marker
 shapes so identity never rests on colour alone); no-feedback reference = grey; robustness maps use a
 diverging blue (requirement held) / red (violated) scale with a grey midpoint at 0, and violated
-cells also carry a cross. Every figure has a table twin in the matching results/*.md file.
+cells also carry a cross. Every figure has a table twin in the matching results/v1_single_threshold/*.md file.
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ import json
 import pathlib
 import sys
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
+ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 import matplotlib  # noqa: E402
@@ -27,7 +27,7 @@ from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm  # noqa: E40
 
 from gaitmon.hardware import CONDITIONS, EXPECTED  # noqa: E402
 
-RES = ROOT / "results"
+RES = ROOT / "results" / "v1_single_threshold"
 FIG = RES / "figures"
 LEFT, RIGHT, AQUA = "#257de0", "#f47230", "#00b894"
 GREY, INK, INK2, GRID, AXIS, BAND = "#9c9c9c", "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#efefef"

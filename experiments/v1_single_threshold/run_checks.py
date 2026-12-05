@@ -2,11 +2,11 @@
 the requirements R1 and R4 of every simulator run.
 
     ./setup_checks.sh                                   # once
-    third_party/rtamt-venv/bin/python experiments/run_checks.py
+    third_party/rtamt-venv/bin/python experiments/v1_single_threshold/run_checks.py
 
-Reads results/hardware/strides.csv + folds.json and every run in results/sim/runs/ that has a
-run.json (simulator runs are kept locally; they are not in git). Writes results/checks.json and
-results/checks.md.
+Reads results/v1_single_threshold/hardware/strides.csv + folds.json and every run in results/v1_single_threshold/sim/runs/ that has a
+run.json (simulator runs are kept locally; they are not in git). Writes results/v1_single_threshold/checks.json and
+results/v1_single_threshold/checks.md.
 """
 
 from __future__ import annotations
@@ -16,14 +16,14 @@ import math
 import pathlib
 import sys
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
+ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 import pandas as pd  # noqa: E402
 
 from gaitmon.checks import check_r1, check_r4, check_stride_trace  # noqa: E402
 
-OUT = ROOT / "results"
+OUT = ROOT / "results" / "v1_single_threshold"
 PROPS = ("P1", "P2", "P3", "P4")
 
 

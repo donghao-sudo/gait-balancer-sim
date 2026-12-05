@@ -15,7 +15,7 @@ bench cue "left", and vice versa.
     PY=third_party/Kinesis/.venv/bin/python
     MUJOCO_GL=cgl $PY test_policy.py --policy gaitmon/sim_bridge.py:STLPolicy
 
-Parameters come from results/sim/calibration.json (written by experiments/sim_calibrate.py):
+Parameters come from results/v1_single_threshold/sim/calibration.json (written by experiments/v1_single_threshold/sim_calibrate.py):
 STLPolicy uses the simulator walker's own baseline and thresholds; STLPolicyHardwareC keeps the
 walker's baseline but uses the threshold learned on the insole recordings (transfer check).
 """
@@ -34,7 +34,7 @@ if str(ROOT) not in sys.path:  # the bench loads this file by path after changin
 from gaitmon.monitor import GaitMonitor, MonitorParams  # noqa: E402
 from gaitmon.steps import SimParams, SimStepDetector  # noqa: E402
 
-CALIBRATION = ROOT / "results" / "sim" / "calibration.json"
+CALIBRATION = ROOT / "results" / "v1_single_threshold" / "sim" / "calibration.json"
 OTHER = {"left": "right", "right": "left"}
 
 

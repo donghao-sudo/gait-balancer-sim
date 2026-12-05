@@ -1,11 +1,11 @@
 """Closed-loop runs on the test bench's standard levels: left calf strength 1.0, 0.5, 0.4, 0.3, 0.25,
 test seeds 0, 4, 5, 6, 7, 90 s, bench wearer response (gain 0.10, delay 0.35 s).
 
-    third_party/Kinesis/.venv/bin/python experiments/sim_bench.py [--workers 10]
+    third_party/Kinesis/.venv/bin/python experiments/v1_single_threshold/sim_bench.py [--workers 10]
 
 Three setups per level: no feedback (the bench's baseline), the STL monitor with the walker's own
 calibration, and the STL monitor with the threshold learned on the insole recordings (transfer).
-Writes results/sim/bench.csv and results/sim/bench.md; raw runs in results/sim/runs/bench/ (not in git).
+Writes results/v1_single_threshold/sim/bench.csv and results/v1_single_threshold/sim/bench.md; raw runs in results/v1_single_threshold/sim/runs/bench/ (not in git).
 """
 
 from __future__ import annotations
@@ -15,14 +15,14 @@ import json
 import pathlib
 import sys
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
+ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 import pandas as pd  # noqa: E402
 
 from gaitmon.simrun import run_many  # noqa: E402
 
-OUT = ROOT / "results" / "sim"
+OUT = ROOT / "results" / "v1_single_threshold" / "sim"
 RUNS = OUT / "runs" / "bench"
 STRENGTHS = (1.0, 0.5, 0.4, 0.3, 0.25)
 SEEDS = (0, 4, 5, 6, 7)
