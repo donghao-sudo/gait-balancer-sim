@@ -166,6 +166,7 @@ to this folder.
 | version 1, full technical details | [`docs/v1_single_threshold.md`](docs/v1_single_threshold.md) |
 | version 2, full details (why it was needed, how it went) | [`docs/v2_hysteresis.md`](docs/v2_hysteresis.md) |
 | side-by-side numbers | [`results/v2_hysteresis/comparison.md`](results/v2_hysteresis/comparison.md) |
+| all of the team's policies compared (with the load-symmetry policy) | [`results/team_comparison/comparison.md`](results/team_comparison/comparison.md) |
 | demo video (simulated walker without and with buzzing) | `results/v1_single_threshold/demo_s0.25_seed4.mp4` |
 | charts | `results/v1_single_threshold/figures/`, `results/v2_hysteresis/figures/` |
 | the code | `gaitmon/` (`monitor.py` is version 1, `hysteresis.py` is version 2) |

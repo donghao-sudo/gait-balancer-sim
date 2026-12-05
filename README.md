@@ -9,6 +9,9 @@ This repository is the test bench: walking model, insole model, weakness, wearer
 ground truth. It does **not** contain a feedback policy. You plug in your own and check whether it
 works.
 
+**Preparing slides or the report?** Start with [README_PRESENTATION.md](README_PRESENTATION.md): the whole
+team project in plain language, the key results, and the figures to use.
+
 "Walking model" below always means the pretrained neural network that makes the skeleton walk.
 "Policy" always means your detection / feedback logic.
 
