@@ -5,6 +5,12 @@ data at 100 Hz. One calf can be made weaker, which makes the walk asymmetric and
 the walker fall. A **feedback policy** reads the insole data and decides when to cue the wearer and
 on which leg.
 
+| Normal walking | Weak left calf (25 % strength), no feedback: the walker falls |
+|---|---|
+| [![The walker walking normally](videos/walking.gif)](videos/walking.mp4) | [![The walker with a weak left calf falling](videos/falling.gif)](videos/falling.mp4) |
+
+Click a preview for the full-resolution video (`videos/walking.mp4`, `videos/falling.mp4`).
+
 This repository is the test bench: walking model, insole model, weakness, wearer response and
 ground truth. It does **not** contain a feedback policy. You plug in your own and check whether it
 works.

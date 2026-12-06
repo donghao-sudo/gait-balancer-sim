@@ -3,6 +3,7 @@ third_party/
 __pycache__/
 *.pyc
 *.gif
+!videos/*.gif
 *.webm
 logs/
 *.log
