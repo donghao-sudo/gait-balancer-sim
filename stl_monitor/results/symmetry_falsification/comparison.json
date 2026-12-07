@@ -1,0 +1,35 @@
+[
+ {
+  "policy": "STL monitor v1",
+  "r4_violated_cells": 76,
+  "r1_violated_cells": 23,
+  "cells": 80,
+  "healthy_walks_cued": 3,
+  "healthy_walks": 20,
+  "r3_violations": 0,
+  "r3_runs": 196,
+  "total_runs": 241
+ },
+ {
+  "policy": "STL monitor v2",
+  "r4_violated_cells": 61,
+  "r1_violated_cells": 23,
+  "cells": 80,
+  "healthy_walks_cued": 2,
+  "healthy_walks": 20,
+  "r3_violations": 1,
+  "r3_runs": 195,
+  "total_runs": 240
+ },
+ {
+  "policy": "Load symmetry",
+  "r4_violated_cells": 22,
+  "r1_violated_cells": 2,
+  "cells": 80,
+  "healthy_walks_cued": 1,
+  "healthy_walks": 20,
+  "r3_violations": 1,
+  "r3_runs": 195,
+  "total_runs": 240
+ }
+]

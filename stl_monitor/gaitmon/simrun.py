@@ -112,6 +112,15 @@ def run_one(walker, spec: dict) -> dict:
                rho3=R.r3(vibs, side), rho4=r4["rho"], final_rolling_load_asymmetry=r4["final_rolling_asymmetry"],
                compute_ms_max=bench["compute_ms_max"], wall_s=round(wall, 1),
                healthy=spec.get("healthy", 0.0), params=spec.get("params"), first_cue_s=bench["first_cue_s"])
+    if spec["policy"] != "none" and not hasattr(policy, "monitor"):
+        # A bench policy without an STL monitor (e.g. "symmetry"): it has no vibration log or per-stride trace,
+        # so the fields above would read 0 cues and R2/R3 would pass by default. Score them from the bench's own
+        # cue log instead. The bench marks a cue correct when it names the weak leg (strength < 1.0), so
+        #   vib_strong_foot = correct cues, vib_weak_foot = wrong cues (on a healthy walker every cue is wrong);
+        #   rho2 / rho3 are Boolean (+1 held, -1 violated): this policy has no robustness for its decision.
+        res.update(vib_total=bench["cues"], vib_strong_foot=bench["cues"] - bench["wrong_cues"],
+                   vib_weak_foot=bench["wrong_cues"], first_vib_s=bench["first_cue_s"],
+                   rho2=-1.0 if bench["cues"] else 1.0, rho3=-1.0 if bench["wrong_cues"] else 1.0)
     (out / "run.json").write_text(json.dumps(res, indent=1, default=float))
     return res
 

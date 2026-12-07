@@ -1,0 +1,85 @@
+{
+ "bounds": [
+  [
+   0.2,
+   1.0
+  ],
+  [
+   0.02,
+   0.1
+  ],
+  [
+   0.35,
+   1.5
+  ]
+ ],
+ "grid": {
+  "strength": [
+   0.2,
+   0.25,
+   0.3,
+   0.4,
+   0.5
+  ],
+  "gain": [
+   0.02,
+   0.04,
+   0.07,
+   0.1
+  ],
+  "delay": [
+   0.35,
+   0.7,
+   1.1,
+   1.5
+  ]
+ },
+ "worst": {
+  "rho1": {
+   "most_violated": {
+    "strength": 0.2,
+    "gain": 0.0459,
+    "delay": 0.7709,
+    "rho": -0.07434099311352094,
+    "id": "nm_rho1_1_e20"
+   },
+   "mildest_violation": {
+    "strength": 0.32,
+    "gain": 0.02,
+    "delay": 0.7,
+    "rho": -0.009908668949896837,
+    "id": "nm_rho1_0_e01"
+   }
+  },
+  "rho4": {
+   "most_violated": {
+    "strength": 0.2,
+    "gain": 0.0384,
+    "delay": 0.9204,
+    "rho": -10.0,
+    "id": "nm_rho4_1_e23"
+   },
+   "mildest_violation": {
+    "strength": 0.5,
+    "gain": 0.02,
+    "delay": 0.35,
+    "rho": -1.9413694488840694,
+    "id": "grid_s0.50_g0.02_d0.35"
+   }
+  }
+ },
+ "r2": {
+  "runs": 20,
+  "vibrating_runs": 1,
+  "rho2_min": -1.0,
+  "vibrations": 1
+ },
+ "r3_violations": 1,
+ "r3_runs": 195,
+ "grid_violations": {
+  "rho1": 2,
+  "rho4": 22,
+  "cells": 80
+ },
+ "runs": 240
+}
